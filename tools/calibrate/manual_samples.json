@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ai_zh_01_wechat_commentary",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "公众号评论",
+    "text": "近年来，随着人工智能技术的飞速发展，越来越多的行业开始经历深刻变革。有人欢呼效率的提升，也有人担忧岗位的消失。事实上，AI 并不是简单的“替代者”，而是推动社会生产方式转型的重要力量。\n\n首先，从就业结构来看，人工智能会替代部分重复性、程序化的工作，但同时也会创造出新的职业形态。其次，从教育体系来看，传统的知识灌输模式已经难以适应时代需求，培养批判性思维与终身学习能力显得尤为重要。最后，从社会公平来看，如果缺乏相应的制度保障，技术红利可能进一步向少数群体集中。\n\n值得注意的是，技术本身并没有善恶，关键在于我们如何使用它。只有在政府、企业与个人形成合力的情况下，才能让技术进步真正惠及每一个人。总而言之，面对 AI 浪潮，我们既不必盲目恐慌，也不能掉以轻心。以开放的心态拥抱变化，以审慎的态度完善规则，我们才能在新的时代书写属于自己的篇章。"
+  },
+  {
+    "id": "ai_zh_02_popular_science",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "科普文章",
+    "text": "拖延并不是因为懒，而是一种情绪调节策略。当我们面对一项任务时，大脑会优先选择短期内更舒服的事情，以逃避任务带来的焦虑、无聊或自我怀疑。心理学研究发现，拖延者往往并不是时间管理能力差，而是对失败的恐惧更强。他们倾向于把任务和负面情绪绑定在一起，于是每一次打开文档，都像是一次小型的心理对抗。\n\n那么，怎样才能减少拖延？一个有效的方法是降低开始的门槛。不要告诉自己“今天必须写完一整章”，而是只要求自己先写五分钟。一旦开始，大脑对任务的预期就会发生变化，继续做下去的阻力也会明显下降。此外，把模糊的目标拆解成具体的小步骤，同样有助于恢复掌控感。"
+  },
+  {
+    "id": "ai_zh_03_video_script",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "视频口播稿",
+    "text": "大家好，今天咱们聊一个很多人都在关心的话题：为什么现在的年轻人越来越不想结婚了？\n\n先说结论，不是年轻人变自私了，而是结婚这件事本身的性价比，在下降。你想想，过去两个人搭伙过日子，能省房租、能分担风险、还能一起养孩子。但现在呢？房价、教育、医疗，每一项都是实打实的成本。尤其是女性，受教育程度越来越高，收入也越来越独立，婚姻不再是唯一的出路。\n\n当然，我不是说大家都不相信爱情了。恰恰相反，年轻人对婚姻质量的要求更高了。他们不愿意为了结婚而结婚，也不愿意重复上一辈那种凑合的日子。所以，与其催婚，不如想一想，怎么让想结婚的人结得起、敢去结。"
+  },
+  {
+    "id": "ai_zh_04_xiaohongshu",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "小红书文案",
+    "text": "周末露营装备清单｜新手照着买就对了⛺️\n\n最近天气越来越好，很多姐妹都在问露营到底要带什么。今天一次性给大家整理清楚，建议先收藏再看！\n\n✅ 基础装备：天幕、折叠椅、蛋卷桌，这三样是提升幸福感的关键。\n✅ 氛围好物：串灯、蓝牙音箱、野餐垫，拍照真的超出片！\n✅ 食物准备：自热锅、水果、气泡水，方便又好吃，完全不费手。\n\n⚠️ 小贴士：一定要提前查好天气，营地最好选择有卫生间和停车位的地方。\n\n最后提醒大家，无痕露营，带走垃圾，把美好留给下一个人～"
+  },
+  {
+    "id": "ai_zh_05_academic_abstract",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "学术摘要",
+    "text": "数字经济正在成为推动制造业绿色转型的重要引擎。本文基于 2012—2022 年中国省级面板数据，实证检验了数字经济发展对制造业碳排放强度的影响及其作用机制。研究发现，数字经济发展能够显著降低制造业碳排放强度，这一结论在经过稳健性检验后依然成立。机制分析表明，数字经济发展主要通过提升能源利用效率、促进绿色技术创新以及优化产业结构三条路径发挥作用。异质性分析显示，该效应在东部地区和高技术产业中更为明显。本文的研究为推进数字经济发展与实现“双碳”目标提供了有益的政策启示。"
+  },
+  {
+    "id": "ai_zh_06_work_email",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "职场邮件",
+    "text": "主题：关于 Q3 项目进度的同步与后续安排\n\n各位同事好：\n\n为确保 Q3 项目按计划推进，现将当前进展及下一步安排同步如下。\n\n首先，截至本周五，核心功能开发已完成 80%，测试工作将于下周一正式启动。其次，设计团队已根据上周评审意见完成界面优化，预计下周三交付最终版本。最后，关于市场推广方案，我们计划在本月底前完成首轮内部评审。\n\n如有任何问题或建议，欢迎随时与我沟通。感谢大家的支持与配合！\n\n祝好"
+  },
+  {
+    "id": "ai_zh_07_essay",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "抒情散文",
+    "text": "秋天的傍晚，我独自走在老城的小巷里。夕阳把斑驳的墙面染成温暖的橘色，桂花香顺着风，悄悄地钻进衣领。巷口那家开了几十年的馄饨铺，依旧冒着热气，老板娘一边包馄饨，一边和熟客聊着家常。\n\n我忽然想起小时候，外婆也常常牵着我的手走过这条路。那时的我总嫌她走得慢，如今才明白，她只是想把沿途的风景，再多看一遍。时间带走了很多东西，却也在不经意间，把那些细碎的温暖留在了心底。"
+  },
+  {
+    "id": "ai_zh_08_current_affairs",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "时事评论",
+    "text": "最近，一则关于外卖骑手在算法调度下“与时间赛跑”的报道引发了广泛讨论。表面上看，这是平台经济提高效率的体现；但更深层次的问题在于，当算法成为分配资源的唯一尺度，劳动者的主体性就可能被不断压缩。\n\n平台当然需要效率，但效率不应该以牺牲安全为代价。骑手闯红灯、逆行、超速，固然有个人选择的原因，但更根本的，是不合理的配送时限和惩罚机制。如果平台只把骑手当作系统中的一个个数据节点，那么再精密的算法，也难以计算出人的尊严。\n\n因此，监管不能缺位，平台也不能只算经济账。让算法更有温度，让规则更有人情味，才是平台经济走向长远的唯一出路。"
+  },
+  {
+    "id": "ai_zh_09_product",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "产品介绍",
+    "text": "全新智能手表 X1，为你的健康生活保驾护航。它采用 1.43 英寸 AMOLED 高清屏幕，支持全天候心率监测、血氧检测和睡眠分析，让你随时掌握身体状态。内置 100 多种运动模式，无论是跑步、游泳还是骑行，都能精准记录每一次突破。长达 14 天的续航表现，彻底告别电量焦虑。\n\n时尚轻薄的机身设计，搭配多种材质表带，轻松适配通勤、运动与休闲场景。X1 不只是一块手表，更是你贴心的健康管家。现在下单，还可享受限时优惠与专属礼盒。"
+  },
+  {
+    "id": "ai_zh_10_zhihu_answer",
+    "lang": "zh", "label": 1, "source": "manual_ai", "genre": "知乎回答",
+    "text": "先说结论：AI 会取代一部分程序员的重复劳动，但在可预见的未来，它很难取代程序员这个职业本身。\n\n首先，编程的本质并不只是写代码，而是理解需求、拆解问题、权衡约束条件，并对系统的长期演化负责。这些工作高度依赖上下文和判断力，目前的大模型仍然需要人来把关。其次，AI 确实会显著提升开发效率，这意味着团队对初级、只会写样板代码的岗位需求会下降，而对能够定义问题、设计架构、审核代码的工程师需求会上升。最后，历史上的每一次技术革命，都会重塑职业结构，而不是简单地消灭所有岗位。\n\n所以，与其焦虑会不会被取代，不如尽快学会把 AI 当成工具。真正会被淘汰的，从来不是程序员，而是拒绝改变的人。"
+  },
+  {
+    "id": "ai_en_01_essay",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "English essay",
+    "text": "In today's fast-paced world, social media has become an integral part of our daily lives. While platforms like Instagram and TikTok offer unprecedented opportunities for connection and self-expression, they also raise important questions about their impact on our attention spans. It is important to note that this is not merely a matter of individual discipline; it is a structural challenge that demands a nuanced understanding.\n\nOn the one hand, social media provides instant access to information and fosters a sense of community among users. On the other hand, the relentless stream of notifications and short-form content can fragment our focus and undermine our ability to engage in deep work. Moreover, the algorithms that power these platforms are designed to maximize engagement, which often means prioritizing novelty over substance.\n\nUltimately, navigating this landscape requires a holistic approach. By embracing digital literacy and setting intentional boundaries, we can harness the power of technology without allowing it to dictate our lives. In conclusion, the challenge is not to reject social media, but to use it in a way that is both mindful and sustainable."
+  },
+  {
+    "id": "ai_en_02_email",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "English email",
+    "text": "Subject: Update on the Website Redesign Project\n\nDear Team,\n\nI hope this message finds you well. I am writing to provide a brief update on the website redesign project and to outline the next steps.\n\nFirstly, the design team has finalized the new landing page mockups, which are now ready for review. Secondly, the development team has completed the initial migration of the content management system, and preliminary testing suggests that the new structure is functioning as expected. Finally, we will be conducting a round of user testing next week to gather feedback before the final launch.\n\nPlease review the attached document and share any comments by Friday. If you have any questions, feel free to reach out. Thank you for your continued support.\n\nBest regards,\nAlex"
+  },
+  {
+    "id": "ai_en_03_linkedin",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "LinkedIn post",
+    "text": "Three years ago, I made the biggest mistake of my career. I said yes to every project, every meeting, and every request—hoping it would make me indispensable.\n\nIt didn't. Instead, I burned out, missed deadlines, and disappointed the very people I wanted to impress. Here's what I learned:\n\n1. Saying yes to everything is actually saying no to your priorities.\n2. Boundaries aren't selfish; they're a form of respect—for yourself and your team.\n3. High performers don't do more; they do what matters.\n\nToday, I protect my calendar like a strategic asset. And ironically, I've never been more productive—or more present with my family.\n\nWhat's one boundary you've set recently? I'd love to hear your thoughts in the comments. #Leadership #Productivity #CareerGrowth"
+  },
+  {
+    "id": "ai_en_04_product",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "Product description",
+    "text": "Introducing the Aurora Pro Wireless Headphones—where cutting-edge technology meets timeless design. Engineered with advanced active noise cancellation, the Aurora Pro delivers an immersive listening experience that lets you focus on what matters most.\n\nWith up to 40 hours of battery life, seamless Bluetooth connectivity, and ultra-soft memory foam ear cushions, these headphones are designed for all-day comfort. Whether you're commuting, working, or unwinding, the Aurora Pro adapts effortlessly to your lifestyle.\n\nMore than just headphones, the Aurora Pro is an invitation to rediscover your favorite music. Experience sound without limits—order yours today."
+  },
+  {
+    "id": "ai_en_05_abstract",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "Academic abstract",
+    "text": "While prior research has examined the effects of microplastics on marine ecosystems, relatively little is known about their long-term impacts on soil microbial communities. This study addresses this gap by combining a two-year field experiment with high-throughput sequencing. Our findings reveal that microplastic exposure significantly alters microbial diversity and carbon cycling, with effects that are more pronounced in low-organic-matter soils. These results underscore the importance of incorporating microplastic pollution into current models of terrestrial ecosystem function and suggest several avenues for future research."
+  },
+  {
+    "id": "ai_en_06_subtle_essay",
+    "lang": "en", "label": 1, "source": "manual_ai", "genre": "English essay (subtle)",
+    "text": "Most debates about standardized testing miss the point. The problem is not that tests are too hard or too easy; it is that a single three-hour exam is asked to carry the weight of an entire education system.\n\nConsider what a test can actually measure. It can check whether a student knows how to solve a quadratic equation or identify the main idea of a passage. It cannot easily tell us whether that student has learned to ask better questions, revise their thinking, or work through a problem with others. Yet schools, under pressure to raise scores, often end up teaching what the test rewards and quietly dropping everything else.\n\nThis does not mean we should abandon assessment. We need better instruments, not fewer. Portfolios, project-based evaluations, and teacher-designed assessments can provide a richer picture, especially when they are moderated for consistency. Until we build those alternatives, however, criticizing tests alone will not change much."
+  },
+  {
+    "id": "human_zh_01_county_consumption",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "公众号/知乎评论",
+    "text": "我老家在皖北一个小县城，这两年回去最直观的感受，不是楼盖高了，而是街上开店的名字换了一茬又一茬。前年一条街能开四家奶茶店，今年只剩一家还亮着灯。你要说大家没钱吧，蜜雪冰城门口照样排队；你要说有钱吧，原来那家卖三十多一杯的，早就撑不下去了。\n\n所以每次看到有人说“县城消费升级”，我都觉得他们大概没在县城长住过。县城当然有消费，但那是精打细算出来的消费。我妈买菜能为两毛钱多走一个路口，给我侄子报补习班却眼都不眨。这不是矛盾，这就是普通人的账本。"
+  },
+  {
+    "id": "human_zh_02_video_script",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "口播稿",
+    "text": "前两天有个粉丝私信我，说他在大厂干了五年，突然被优化了，房贷还有二十年，问我怎么办。说实话，我也不知道怎么办。我又不是 HR，更不是财神爷。\n\n但我想了想，还是跟他说了两句。第一，先别急着证明自己。很多人一失业就疯狂投简历，好像只要明天就上班，就能假装这件事没发生过。可你越急，越容易随便找个坑跳进去。第二，把每个月的固定支出砍到最低。什么健身房、视频会员、外卖，该停就停。不丢人。现金流这东西，平时看不出来，真出事的时候就是命。"
+  },
+  {
+    "id": "human_zh_03_xiaohongshu",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "小红书真实分享",
+    "text": "上周去的这家店，在巷子最里面，差点走过头😂 两个人点了三个菜，花了 138，说实话分量一般，但那个酸菜鱼是真的下饭，我炫了两碗米饭。\n\n排队的别在门口傻等，可以先去旁边买杯柠檬茶，老板会喊号。停车不太方便，建议地铁过来。哦对，他们周一休息，别白跑一趟。"
+  },
+  {
+    "id": "human_zh_04_formal_report",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "学术/报告段落",
+    "text": "从 2015 年到 2023 年，样本城市轨道交通运营里程由 3,218 公里增至 10,165 公里，年均增速约 15.4%。但同期公共交通客运量并未同步增长：2023 年公共汽电车客运量较 2019 年下降 21.7%，轨道交通客运量也仅恢复至疫情前的 96.2%。这说明单纯增加供给并不能自动改变出行结构。国家发改委 2022 年发布的《“十四五”新型城镇化实施方案》提出，要推动城市交通与土地利用协调发展；但地方实践中，TOD 开发收益往往被纳入土地财政，站点周边开发强度与客流培育目标存在脱节（Wang et al., 2021）。"
+  },
+  {
+    "id": "human_zh_05_work_email",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "职场邮件",
+    "text": "王姐：\n\n附件是昨天会上说的那份报价单，我改到第三版了，主要动了两处：一是把三年的维保费用单独列出来，二是把付款节点从“验收后一次性付清”改成了 3:4:3。法务那边说第二处还要再确认一下措辞，我下午去问。\n\n另外，小陈下周一请假，周会可能要挪到周二，你看行不行？不行的话我让他提前把材料发群里。\n\n谢谢！\n小李"
+  },
+  {
+    "id": "human_zh_06_moments",
+    "lang": "zh", "label": 0, "source": "manual_human", "genre": "朋友圈/聊天",
+    "text": "服了，早上出门忘带钥匙，下班在楼下蹲了一个小时。开锁师傅来了两分钟，收我八十。我问他能不能便宜点，他说“大晚上的，我骑了四公里”。行吧，竟无言以对。以后谁再夸我记性好我跟谁急。"
+  },
+  {
+    "id": "human_en_01_personal_essay",
+    "lang": "en", "label": 0, "source": "manual_human", "genre": "Personal essay",
+    "text": "I've never been a morning person, which made my first job's 8 a.m. stand-up meetings feel like a small form of punishment. For months I'd stumble through them with coffee in hand, nodding along while my brain slowly booted up. Then one day my manager pulled me aside and said, \"You don't have to talk first. Just listen, and speak when you actually have something to say.\" It sounds obvious, but nobody had ever told me that. I stopped rehearsing clever updates on the train and started paying attention to what other people were stuck on. Turns out that's most of the job."
+  },
+  {
+    "id": "human_en_02_academic",
+    "lang": "en", "label": 0, "source": "manual_human", "genre": "Academic paragraph",
+    "text": "Earlier work on peer review has largely focused on reviewer ratings, yet relatively few studies examine how editorial decisions are actually communicated to authors. Drawing on 214 decision letters from two ecology journals (2018–2021), we coded the reasons editors gave for rejection and compared them with reviewers' original comments. Editors cited fit with the journal's scope far more often than reviewers did (41% vs. 12% of letters), while concerns about sample size appeared in just 9% of editorial letters despite being raised in 38% of reviews. These discrepancies matter because authors rely on decision letters to decide whether and how to revise, and misleading feedback can send them down the wrong path."
+  },
+  {
+    "id": "human_en_03_casual_email",
+    "lang": "en", "label": 0, "source": "manual_human", "genre": "Casual email",
+    "text": "Hey Sam,\n\nQuick update—the client pushed our call to Thursday at 2. I've sent them the latest deck, though I'm not thrilled with slide 7; the numbers from finance still don't match what we pulled on Monday. Can you take a look before tomorrow morning? If it's easier, I can swing by your desk around 5.\n\nAlso, I'm out Friday afternoon for my kid's recital, so don't wait up on the QBR draft. I'll finish it Monday.\n\nThanks,\nPriya"
+  },
+  {
+    "id": "human_en_04_reddit_answer",
+    "lang": "en", "label": 0, "source": "manual_human", "genre": "Reddit-style answer",
+    "text": "Honestly, the advice that helped me wasn't a productivity hack—it was lowering the bar. I used to sit down and tell myself I had to write 1,000 good words, which is a great way to write zero. Now I tell myself I only have to open the file and write one bad paragraph. Most days I keep going once I've started; some days I don't, and that's fine.\n\nThe other thing: get your phone out of the room. Not on silent, not face down. In another room. It sounds dumb until you try it.\n\nSource: spent six years \"planning\" to write a dissertation."
+  }
+]
