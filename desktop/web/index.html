@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <meta name="description" content="文镜：中英双语 AI 率检测器（桌面版）。本地可解释引擎 + 可选外部 API，句子级高亮与六维分析。">
+  <title>文镜 · AI 率检测器（桌面版）</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>document.documentElement.classList.add('is-desktop');</script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/desktop.css">
+</head>
+<body>
+  <!-- 桌面版自定义标题栏（frameless 窗口；pywebview-drag-region 供拖动） -->
+  <header class="win-titlebar" id="winTitlebar">
+    <div class="win-drag pywebview-drag-region" id="winDrag" title="按住拖动窗口 · 双击最大化 / 还原">
+      <span class="win-mark" aria-hidden="true"><img src="assets/app.png" alt="" draggable="false"></span>
+      <span class="win-title">文镜<span class="win-dot">·</span>AI 率检测器</span>
+      <span class="win-edition">桌面版</span>
+    </div>
+    <div class="win-utility" id="winUtility"></div>
+    <div class="win-controls" role="group" aria-label="窗口控制">
+      <button type="button" class="win-ctl" id="winMinBtn" aria-label="最小化" title="最小化">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6h8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="win-ctl" id="winMaxBtn" aria-label="最大化" title="最大化">
+        <svg class="ico-max" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2.1" y="2.1" width="7.8" height="7.8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+        <svg class="ico-restore" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="1.9" y="4" width="6.1" height="6.1" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.3 4V2.9A1.2 1.2 0 0 1 5.5 1.7h3.4a1.2 1.2 0 0 1 1.2 1.2v3.4a1.2 1.2 0 0 1-1.2 1.2H7.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="win-ctl win-ctl--close" id="winCloseBtn" aria-label="关闭" title="关闭">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.6 2.6l6.8 6.8M9.4 2.6 2.6 9.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="win-resize" data-resize="n" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="s" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="e" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="w" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="ne" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="nw" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="se" aria-hidden="true"></div>
+  <div class="win-resize" data-resize="sw" aria-hidden="true"></div>
+
+  <!-- 桌面版悬浮式滚动条（隐藏系统滚动条，用品牌色胶囊滑块；滚动/悬停/拖动时出现） -->
+  <div class="win-scrollbar" id="winScrollbar" aria-hidden="true">
+    <div class="win-scrollbar__thumb" id="winScrollThumb"></div>
+  </div>
+
+  <a class="skip-link" href="#textInput">跳到输入框</a>
+
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-orb bg-orb--a"></span>
+    <span class="bg-orb bg-orb--b"></span>
+    <span class="bg-grid"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="文镜 · AI 率检测器 首页">
+        <span class="brand-seal" aria-hidden="true">镜</span>
+        <span class="brand-text">
+          <span class="brand-name">文镜</span>
+          <span class="brand-sub">AI 率检测器</span>
+        </span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="privacy-pill" title="本地引擎完全离线运行；只有切换到外部 API 时，文本才会发送给你选择的服务商。">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span class="privacy-text">本地优先 · 文本不上传</span>
+        </span>
+        <button id="guideBtn" class="ghost-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/></svg>
+          原理与边界
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="pageTitle">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>AI-TEXT LENS · 中英双语</p>
+          <h1 id="pageTitle">看清一段文字里，<br><span class="hl">藏着多少 AI 的痕迹。</span></h1>
+          <p class="lede">把文章、口播稿或英文段落交给文镜。它从套话、句长节奏、结构、人味和具体信息出发，给出可解释的 AI 疑似度，并标出最值得留意的句子。</p>
+        </div>
+        <div class="intro-meta" aria-hidden="true">
+          <div class="meta-stat"><strong>6</strong><span>分析维度</span></div>
+          <div class="meta-stat"><strong>2</strong><span>语言体系</span></div>
+          <div class="meta-stat"><strong>0</strong><span>本地检测上传</span></div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <!-- ============================ 输入区 ============================ -->
+        <section class="editor-card card" aria-labelledby="editorTitle">
+          <div class="card-head">
+            <div>
+              <p class="step"><span>01</span> 输入文本</p>
+              <h2 id="editorTitle">待检测内容</h2>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="检测引擎">
+              <button class="mode-btn is-active" id="modeLocal" type="button" role="tab" aria-selected="true" data-engine="local">本地引擎</button>
+              <button class="mode-btn" id="modeApi" type="button" role="tab" aria-selected="false" data-engine="api">外部 API</button>
+            </div>
+          </div>
+
+          <div id="engineNote" class="engine-note">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="engineNoteText">使用本机规则与统计模型分析，文本不会离开这台电脑。</span>
+          </div>
+
+          <!-- 外部 API 配置 -->
+          <div id="apiPanel" class="api-panel" hidden>
+            <div class="api-grid">
+              <label class="field">
+                <span class="field-label">服务商</span>
+                <select id="apiProvider" autocomplete="off">
+                  <option value="deepseek">DeepSeek（大模型评审 · 非官方检测）</option>
+                  <option value="gptzero">GPTZero（英文 / 多语言）</option>
+                  <option value="speedai">SpeedAI（国内检测口径）</option>
+                  <option value="custom">自定义 HTTP 接口</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">API Key</span>
+                <span class="key-wrap">
+                  <input id="apiKey" type="password" placeholder="粘贴你的 API Key" autocomplete="off" spellcheck="false">
+                  <button id="keyEye" class="key-eye" type="button" aria-label="显示或隐藏 API Key" title="显示 / 隐藏">显示</button>
+                </span>
+              </label>
+              <label class="field" id="speedaiPlatformField" hidden>
+                <span class="field-label">检测口径</span>
+                <select id="speedaiPlatform" autocomplete="off">
+                  <option value="zhiwang">知网口径</option>
+                  <option value="weipu">维普口径</option>
+                  <option value="turnitin">Turnitin 口径</option>
+                </select>
+              </label>
+              <div class="field field--wide deepseek-fields" id="deepseekFields" hidden>
+                <label class="field">
+                  <span class="field-label">评审模型 <small>模型名按 DeepSeek 2026-12 官方文档</small></span>
+                  <select id="deepseekModel" autocomplete="off">
+                    <option value="deepseek-flash">deepseek-flash（默认，速度快）</option>
+                    <option value="deepseek-v4-pro">deepseek-v4-pro（能力更强）</option>
+                  </select>
+                </label>
+                <label class="check-inline" for="deepseekThinking">
+                  <input id="deepseekThinking" type="checkbox">
+                  <span>深度思考<small>更慢，消耗更多 token</small></span>
+                </label>
+              </div>
+            </div>
+
+            <p id="providerHint" class="provider-hint"></p>
+
+            <details id="customFields" class="custom-fields" hidden>
+              <summary>自定义接口参数 <span>适用于任何返回 JSON 分数的同步接口</span></summary>
+              <div class="custom-grid">
+                <label class="field field--wide">
+                  <span class="field-label">请求地址</span>
+                  <input id="customUrl" type="url" placeholder="https://example.com/api/detect" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field">
+                  <span class="field-label">鉴权 Header 名</span>
+                  <input id="customAuthHeader" type="text" placeholder="Authorization" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field">
+                  <span class="field-label">Key 前缀（含空格）</span>
+                  <input id="customAuthPrefix" type="text" placeholder="Bearer " autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field field--wide">
+                  <span class="field-label">请求体模板 <small>用 <code>{{text}}</code> 代表待检测文本（已做 JSON 转义）</small></span>
+                  <textarea id="customBody" rows="4" spellcheck="false"></textarea>
+                </label>
+                <label class="field">
+                  <span class="field-label">AI 分数的 JSON 路径</span>
+                  <input id="customScorePath" type="text" placeholder="ai_rate 或 data.score" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field">
+                  <span class="field-label">分数刻度</span>
+                  <select id="customScale">
+                    <option value="1">0 – 1（小数）</option>
+                    <option value="100">0 – 100（百分制）</option>
+                  </select>
+                </label>
+              </div>
+              <details class="custom-sub">
+                <summary>可选：分段结果映射</summary>
+                <div class="custom-grid">
+                  <label class="field">
+                    <span class="field-label">分段数组路径</span>
+                    <input id="customSegmentsPath" type="text" placeholder="paragraphs" autocomplete="off" spellcheck="false">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">分段文本路径</span>
+                    <input id="customSegTextPath" type="text" placeholder="text" autocomplete="off" spellcheck="false">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">分段分数字段</span>
+                    <input id="customSegScorePath" type="text" placeholder="ai_rate" autocomplete="off" spellcheck="false">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">分段分数刻度</span>
+                    <select id="customSegScale">
+                      <option value="1">0 – 1（小数）</option>
+                      <option value="100">0 – 100（百分制）</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+            </details>
+
+            <div class="api-foot">
+              <span class="api-privacy">密钥与 API 配置由本机服务加密保存到 <code>%APPDATA%\WenJing\api-config.json</code>（Windows DPAPI，仅当前用户可解密），并同步到浏览器；重启或换浏览器后仍会保留。切换到外部 API 后，文本才会发送给你选择的服务商。</span>
+              <span class="api-store">
+                <span id="storeState" class="store-state" aria-live="polite">正在检查本机保存状态…</span>
+                <span id="apiSaveState" class="save-state" aria-live="polite"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="editor-toolbar">
+            <div class="sample-group">
+              <span class="toolbar-label">试试示例</span>
+              <div class="sample-chips">
+                <button class="chip-btn" type="button" data-sample="aiZh">AI 腔调</button>
+                <button class="chip-btn" type="button" data-sample="humanZh">真人写作</button>
+                <button class="chip-btn" type="button" data-sample="aiEn">English</button>
+              </div>
+            </div>
+            <div class="file-actions">
+              <label class="mini-btn" for="fileInput" title="导入 txt / md 文件（最大 300 KB）">导入 txt / md</label>
+              <input id="fileInput" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+              <button id="pasteBtn" class="mini-btn" type="button">粘贴</button>
+              <button id="clearBtn" class="mini-btn" type="button">清空</button>
+            </div>
+          </div>
+
+          <div class="textarea-wrap" id="textareaWrap">
+            <textarea id="textInput" placeholder="把要检测的文字粘贴到这里……&#10;&#10;支持中文、英文和中英混排。建议输入 200 字以上，结论会更稳定。" spellcheck="false" autocomplete="off" aria-describedby="charCount langHint"></textarea>
+            <div class="textarea-foot">
+              <div class="live-stats">
+                <span id="charCount">0 字</span>
+                <span class="sep">·</span>
+                <span id="langHint">等待输入</span>
+              </div>
+              <span class="shortcut-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd> 快速检测</span>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <p class="editor-tip" id="editorTip">本地引擎免费、无需联网；结果仅作初筛参考。</p>
+            <button id="detectBtn" class="primary-btn" type="button">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label" id="detectBtnLabel">检测 AI 率</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================ 结果区 ============================ -->
+        <section class="result-column" aria-labelledby="resultHeading">
+          <h2 id="resultHeading" class="sr-only">检测结果</h2>
+          <div id="resultCard" class="result-card card" aria-live="polite" aria-atomic="false"></div>
+
+          <aside class="method-card card" aria-label="使用提示">
+            <div class="method-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="M12 8.5v4.2"/><circle cx="12" cy="15.8" r=".7" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div>
+              <p class="method-title">AI 率是线索，不是判决书</p>
+              <p class="method-text">本地引擎衡量的是“文本与 AI 常见写作特征的相似度”。正式用途请用多家外部 API 交叉验证，并结合写作过程、原始资料与作者说明综合判断。</p>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>文镜 WenJing · v1.0.0 · 本地引擎离线运行</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span>中英双语 · 句子级解释 · 可选 GPTZero / SpeedAI / 自定义 API</span>
+    </footer>
+  </div>
+
+  <!-- ============================ 原理与边界 弹窗 ============================ -->
+  <div id="guideModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-head">
+        <div>
+          <p class="step"><span>说明</span> 方法与边界</p>
+          <h2 id="guideTitle">文镜是怎么打分的？</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="关闭说明">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section>
+          <h3>一句话版本</h3>
+          <p>文镜是一个<strong>本地、可解释的写作特征探测器</strong>：它把文本和大量“AI 常见写法 vs. 人类常见写法”的差异做比较，给出 0–100 的疑似度和分项线索。它不是知网、维普、GPTZero 的替代品，也不掌握“这段文字到底是谁写的”的真值。</p>
+        </section>
+        <section>
+          <h3>本地引擎怎么工作</h3>
+          <ol class="guide-list">
+            <li><strong>高置信度规则层：</strong>中英双语词典识别套话、公式化开头结尾、排比句式、列表/小标题、破折号、序数词分段（首先/其次/最后等）。这些线索本身就有“AI 痕迹”的含义，会与统计模型叠加，而不是被口语化表达抵消。</li>
+            <li><strong>统计模型层：</strong>13 维特征（模板密度、对称句式、句长变异系数、短句比例、段落节奏、口语密度、具体信息密度、问句密度等）分别训练中英文逻辑回归，并对系数做符号约束，保证“越像 AI 的特征只会推高分数”。</li>
+            <li><strong>可靠性收缩：</strong>文本越短，分数越向中间分收缩、参考区间越宽；不足约 220 个阅读单位（约 200 个汉字或 120 个英文词）时都会收缩，低于约 160 单位会提示“文本偏短”。纯标题、代码片段或几十字的句子不适合用本工具判断。</li>
+            <li><strong>训练数据：</strong>HC3 / HC3-Chinese 同题人类与 AI 对照回答、NLPCC-2025 Task 1（DetectRL-ZH）多模型中文数据、本地收集的知乎真人语料，以及少量独立编写的现代风格示例。模型只导出参数，不包含原文。</li>
+          </ol>
+        </section>
+        <section>
+          <h3>六个维度（越高越像 AI）</h3>
+          <div class="guide-dims">
+            <div><b>模板化表达</b><span>套话、过渡词、公式化首尾的密度与种类。</span></div>
+            <div><b>句长均匀度</b><span>句子长短越整齐、越缺少自然起伏，分数越高。</span></div>
+            <div><b>结构工整度</b><span>序数词、排比、列表、小标题、总结段等模板结构。</span></div>
+            <div><b>用词可预测性</b><span>与 AI 高频搭配的接近程度（仅作参考，不进入总分模型）。</span></div>
+            <div><b>人味缺乏</b><span>口语、人称、问句、语气词等“人味信号”越少，分数越高。</span></div>
+            <div><b>空泛程度</b><span>缺少数字、时间、引用、来源等具体信息时分数更高。</span></div>
+          </div>
+        </section>
+        <section>
+          <h3>阈值与局限</h3>
+          <ul class="guide-list guide-list--dots">
+            <li><strong>低疑似 / 中疑似 / 高疑似</strong>的分界：中文按 50 / 75 分，英文按 52 / 80 分。分界来自验证集与真人语料上的权衡，不是法律或学术标准。</li>
+            <li><strong>会误报：</strong>正式、经过编辑的人类写作，翻译腔文本，结构清晰的说明文、学术摘要、要点笔记，都可能得到中等甚至偏高的分数。</li>
+            <li><strong>会漏报：</strong>被要求“写得更口语、更随意”的 AI 文本，经过人工深度改写的 AI 草稿，或模仿特定作者风格的文本，可能得到偏低的分数。</li>
+            <li><strong>短文本：</strong>几十个字的文本几乎没有统计稳定性，请以“低 / 中 / 高”的倾向为主，不要盯着具体数字。</li>
+            <li><strong>不应用于：</strong>把分数当作学术不端、作弊或内容违规的唯一证据；也不要在没有给作者解释机会的情况下据此处罚。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>外部 API 模式</h3>
+          <ul class="guide-list guide-list--dots">
+            <li><strong>GPTZero：</strong>调用官方 <code>/v2/predict/text</code>，文本发送至 <code>api.gptzero.me</code>。本工具把“AI 率”按 <code>ai + 0.5 × mixed</code> 折算，以对齐 0–100 的疑似度刻度，页面同时展示三类原始概率。英文效果通常优于中文。</li>
+            <li><strong>SpeedAI：</strong>调用 <code>api.speedai.com/open/v1/detect</code>，可选知网 / 维普 / Turnitin 口径；单次最多 1,000 字，长文会自动分段（最多 15 段），并按段计费。</li>
+            <li><strong>DeepSeek（大模型评审）：</strong>调用官方 <code>https://api.deepseek.com/chat/completions</code>，使用 <code>deepseek-flash</code> 或 <code>deepseek-v4-pro</code>（旧名 deepseek-chat / deepseek-reasoner 已于 2026 年退役），按提示词让对话模型输出 JSON 评审分数。⚠️ <strong>DeepSeek 没有官方 AI 文本检测接口</strong>，这只是“大模型当评委”，分数不是权威判定，可能受提示词、模型版本、文本风格与提示注入影响；单次最多 30,000 字符。开启「深度思考」会更慢、消耗更多 token。</li>
+            <li><strong>自定义接口：</strong>任何同步返回 JSON 分数的接口都可以接入；密钥通过本机服务转发，不会写入日志。</li>
+            <li><strong>隐私与密钥保存：</strong>本地引擎模式下没有任何网络请求；只有切换到外部 API 后，文本才会发送给你选择的服务商。API 密钥与配置使用 Windows DPAPI 加密保存在 <code>%APPDATA%\WenJing\api-config.json</code>（仅当前 Windows 用户可解密），并同步到浏览器 localStorage；重启或换浏览器后仍会保留。请不要在共享电脑上保存长期密钥；AI 率检测本身不能保证外部服务商的数据处理方式，请阅读其条款。</li>
+          </ul>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <button class="primary-btn primary-btn--small" type="button" data-close-modal>我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript">文镜需要启用 JavaScript 才能运行。请允许本页面的 JavaScript 后刷新。</div>
+  </noscript>
+
+  <script src="assets/lexicon.js"></script>
+  <script src="assets/model-data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/host-bridge.js"></script>
+  <script src="assets/desktop.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+/* ==========================================================================
+   文镜桌面版 · 窗口外框 / 自定义标题栏 / 桌面化顶部
+   仅由桌面版 index.html 加载；网页版不加载本文件。
+   设计目标：去掉“网页套壳感”——标题栏与页面顶部无缝衔接、紧凑应用头部、
+   类原生桌面控件、暖纸色细滚动条，同时保留文镜的纸墨/玉青/朱砂气质。
+   ========================================================================== */
+
+html.is-desktop {
+  --win-bar-h: 46px;
+  background: var(--paper);
+}
+
+html.is-desktop body {
+  padding-top: var(--win-bar-h);
+  overflow-x: hidden;
+}
+
+/* 网页版顶栏在桌面版隐藏：品牌、隐私提示、说明、主题切换全部整合进窗口标题栏 */
+html.is-desktop .topbar { display: none !important; }
+html.is-desktop .skip-link { top: -80px; }
+html.is-desktop .skip-link:focus { top: calc(var(--win-bar-h) + 10px); }
+
+/* ---------- 自定义标题栏：顶部透明融入页面，滚动后再浮起 ---------- */
+.win-titlebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--win-bar-h);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 26px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+/* 不使用 backdrop-filter：WebView2 在部分显卡/远程桌面下会因大面积模糊合成而掉帧。
+   使用接近不透明的暖纸色 + 细边框，视觉接近毛玻璃但拖动/滚动更顺滑。 */
+.win-titlebar.is-scrolled {
+  background: rgba(246, 242, 233, 0.975);
+  border-bottom-color: rgba(124, 117, 103, 0.14);
+  box-shadow: 0 18px 36px -32px rgba(44, 36, 24, 0.5);
+}
+[data-theme="dark"] .win-titlebar.is-scrolled {
+  background: rgba(19, 22, 18, 0.975);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 36px -30px rgba(0, 0, 0, 0.8);
+}
+
+.win-drag {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 2px;
+  cursor: default;
+}
+.win-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 5px 12px -5px rgba(160, 58, 36, 0.6), inset 0 0 0 1px rgba(255, 244, 228, 0.25);
+  pointer-events: none;
+}
+.win-mark img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
+.win-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.win-title .win-dot {
+  display: inline-block;
+  margin: 0 7px;
+  color: var(--faint);
+  font-weight: 400;
+  transform: translateY(-1px);
+}
+.win-edition {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  padding: 4px 8px 4px 9px;
+  border-radius: 999px;
+  color: var(--jade-ink);
+  background: rgba(15, 92, 85, 0.075);
+  border: 1px solid rgba(15, 92, 85, 0.13);
+  white-space: nowrap;
+  pointer-events: none;
+}
+[data-theme="dark"] .win-edition {
+  color: var(--jade);
+  background: rgba(116, 201, 181, 0.09);
+  border-color: rgba(116, 201, 181, 0.16);
+}
+
+/* 标题栏右侧工具区（承接原 topbar-right 节点，保留原 id 与行为） */
+.win-utility {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-right: 6px;
+  height: 100%;
+}
+html.is-desktop .win-utility .privacy-pill {
+  height: 26px;
+  margin: 0 6px 0 0;
+  padding: 0 10px 0 9px;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--jade-ink);
+  background: rgba(15, 92, 85, 0.07);
+  border: 1px solid rgba(15, 92, 85, 0.09);
+  box-shadow: none;
+}
+[data-theme="dark"] .win-utility .privacy-pill {
+  color: var(--jade);
+  background: rgba(116, 201, 181, 0.085);
+  border-color: rgba(116, 201, 181, 0.13);
+}
+html.is-desktop .win-utility .privacy-pill svg { width: 12px; height: 12px; opacity: 0.9; }
+html.is-desktop .win-utility .ghost-btn {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 5px;
+  border-radius: 9px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+}
+html.is-desktop .win-utility .ghost-btn:hover {
+  background: rgba(28, 27, 24, 0.06);
+  border-color: transparent;
+  color: var(--ink);
+}
+[data-theme="dark"] .win-utility .ghost-btn:hover { background: rgba(255, 255, 255, 0.075); }
+html.is-desktop .win-utility .ghost-btn svg { width: 13px; height: 13px; opacity: 0.85; }
+html.is-desktop .win-utility .icon-btn {
+  width: 28px;
+  height: 28px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: 9px;
+}
+html.is-desktop .win-utility .icon-btn:hover {
+  background: rgba(28, 27, 24, 0.06);
+  border-color: transparent;
+  color: var(--ink);
+  transform: none;
+}
+[data-theme="dark"] .win-utility .icon-btn:hover { background: rgba(255, 255, 255, 0.075); }
+html.is-desktop .win-utility .icon-btn svg { width: 15px; height: 15px; }
+
+/* 窗口控制：悬浮胶囊式按钮（不是贴边的系统方块） */
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  flex-shrink: 0;
+  padding-left: 7px;
+  margin-left: 1px;
+  position: relative;
+}
+.win-controls::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 17px;
+  margin-top: -8.5px;
+  background: var(--line-strong);
+  opacity: 0.55;
+}
+.win-ctl {
+  width: 38px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.win-ctl svg { display: block; pointer-events: none; width: 11.5px; height: 11.5px; }
+.win-ctl:hover { background: rgba(28, 27, 24, 0.065); color: var(--ink); }
+.win-ctl:active { background: rgba(28, 27, 24, 0.11); transform: scale(0.96); }
+[data-theme="dark"] .win-ctl:hover { background: rgba(255, 255, 255, 0.085); }
+[data-theme="dark"] .win-ctl:active { background: rgba(255, 255, 255, 0.14); }
+.win-ctl:focus-visible { outline: 2px solid var(--jade-bright); outline-offset: 1px; border-radius: 9px; }
+.win-ctl--close:hover,
+.win-ctl--close:active { background: #c9382a; color: #fff; }
+.win-ctl .ico-restore { display: none; }
+html.is-desktop.is-maximized .win-ctl .ico-max { display: none; }
+html.is-desktop.is-maximized .win-ctl .ico-restore { display: block; }
+html.is-desktop.is-maximized .win-titlebar {
+  background: rgba(246, 242, 233, 0.985);
+  border-bottom-color: rgba(124, 117, 103, 0.14);
+}
+[data-theme="dark"] html.is-desktop.is-maximized .win-titlebar { background: rgba(19, 22, 18, 0.985); }
+
+/* ---------- 顶部 Hero 桌面化：从“落地页大标题”改为“紧凑应用头部” ---------- */
+html.is-desktop .intro {
+  padding: 26px 0 22px;
+  align-items: center;
+  gap: 28px;
+}
+html.is-desktop .intro-copy { max-width: none; flex: 1 1 auto; min-width: 0; }
+html.is-desktop .eyebrow {
+  margin-bottom: 9px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+}
+html.is-desktop .eyebrow-line { width: 22px; }
+html.is-desktop h1 {
+  font-size: clamp(27px, 2.7vw, 37px);
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+html.is-desktop h1 br { display: none; }
+html.is-desktop h1 .hl {
+  background-image: linear-gradient(transparent 78%, rgba(15, 92, 85, 0.13) 0);
+}
+html.is-desktop .lede {
+  margin-top: 9px;
+  max-width: 840px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+html.is-desktop .intro-meta {
+  gap: 0;
+  padding: 4px 0 0;
+  align-items: center;
+  flex-shrink: 0;
+}
+html.is-desktop .meta-stat {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 16px;
+  border-left: 1px solid var(--line-strong);
+}
+html.is-desktop .meta-stat:first-child { border-left: 0; }
+html.is-desktop .meta-stat:last-child { padding-right: 0; }
+html.is-desktop .meta-stat strong {
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+html.is-desktop .meta-stat span { font-size: 11px; letter-spacing: 0.02em; }
+html.is-desktop .workspace { gap: 24px; padding-bottom: 38px; }
+html.is-desktop .editor-card { padding: 24px 26px 22px; }
+html.is-desktop .result-card { padding: 24px 24px 20px; min-height: 560px; }
+
+@media (max-width: 1180px) {
+  html.is-desktop .intro-meta { display: none; }
+}
+@media (max-width: 980px) {
+  html.is-desktop .win-utility .privacy-pill { display: none; }
+}
+@media (max-width: 820px) {
+  html.is-desktop .win-utility .ghost-btn { display: none; }
+  html.is-desktop h1 { white-space: normal; }
+}
+
+/* ---------- 无边框窗口的 8 向拉伸热区 ---------- */
+.win-resize { position: fixed; z-index: 95; background: transparent; }
+.win-resize[data-resize="n"] { top: 0; left: 12px; right: 12px; height: 4px; cursor: ns-resize; }
+.win-resize[data-resize="s"] { bottom: 0; left: 12px; right: 12px; height: 4px; cursor: ns-resize; }
+.win-resize[data-resize="e"] { top: 12px; right: 0; bottom: 12px; width: 4px; cursor: ew-resize; }
+.win-resize[data-resize="w"] { top: 12px; left: 0; bottom: 12px; width: 4px; cursor: ew-resize; }
+.win-resize[data-resize="ne"] { top: 0; right: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.win-resize[data-resize="nw"] { top: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.win-resize[data-resize="se"] { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.win-resize[data-resize="sw"] { bottom: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+html.is-desktop.is-maximized .win-resize { display: none; }
+html.is-desktop body.is-window-resizing { cursor: inherit; }
+html.is-desktop body.is-window-resizing * { pointer-events: none !important; }
+
+/* ---------- 滚动条：隐藏页面原生滚动条，改用悬浮式品牌色胶囊滑块 ---------- */
+/* 根滚动条彻底隐藏（不占宽度、不出现系统轨道/箭头）；内部小滚动区仍保留细滚动条 */
+html.is-desktop,
+html.is-desktop body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html.is-desktop::-webkit-scrollbar,
+html.is-desktop body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+/* 悬浮滚动轨道：位于窗口右侧，避开标题栏；默认隐形，滚动/悬停/拖动时浮现 */
+.win-scrollbar {
+  position: fixed;
+  top: calc(var(--win-bar-h) + 10px);
+  right: 2px;
+  bottom: 10px;
+  width: 18px;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.34s var(--ease);
+  touch-action: none;
+}
+.win-scrollbar.is-active { pointer-events: auto; }
+.win-scrollbar.is-visible,
+.win-scrollbar:hover,
+.win-scrollbar.is-dragging { opacity: 1; }
+.win-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 64px;
+  margin-left: -2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(15, 92, 85, 0.54) 0%, rgba(15, 92, 85, 0.3) 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35), 0 3px 8px -3px rgba(15, 92, 85, 0.38);
+  cursor: grab;
+  will-change: transform, height;
+  transition: width 0.18s var(--ease), margin-left 0.18s var(--ease),
+    background 0.2s ease, box-shadow 0.2s ease;
+}
+.win-scrollbar:hover .win-scrollbar__thumb,
+.win-scrollbar.is-dragging .win-scrollbar__thumb {
+  width: 7px;
+  margin-left: -3.5px;
+  background: linear-gradient(180deg, rgba(15, 92, 85, 0.82) 0%, rgba(15, 92, 85, 0.56) 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.42), 0 5px 12px -3px rgba(15, 92, 85, 0.48);
+}
+.win-scrollbar.is-dragging .win-scrollbar__thumb { cursor: grabbing; }
+[data-theme="dark"] .win-scrollbar__thumb {
+  background: linear-gradient(180deg, rgba(122, 203, 183, 0.58) 0%, rgba(122, 203, 183, 0.3) 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 3px 8px -3px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .win-scrollbar:hover .win-scrollbar__thumb,
+[data-theme="dark"] .win-scrollbar.is-dragging .win-scrollbar__thumb {
+  background: linear-gradient(180deg, rgba(140, 220, 200, 0.86) 0%, rgba(122, 203, 183, 0.58) 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 5px 12px -3px rgba(0, 0, 0, 0.55);
+}
+
+/* 内部可滚动区域（输入框 / 分段框 / 接口配置模板等）保持细腻的暖色细条 */
+html.is-desktop textarea,
+html.is-desktop .seg-box,
+html.is-desktop .modal-body,
+html.is-desktop .api-panel textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 117, 103, 0.38) transparent;
+}
+html.is-desktop textarea::-webkit-scrollbar,
+html.is-desktop .seg-box::-webkit-scrollbar,
+html.is-desktop .modal-body::-webkit-scrollbar { width: 8px; height: 8px; }
+html.is-desktop textarea::-webkit-scrollbar-track,
+html.is-desktop .seg-box::-webkit-scrollbar-track,
+html.is-desktop .modal-body::-webkit-scrollbar-track { background: transparent; }
+html.is-desktop textarea::-webkit-scrollbar-thumb,
+html.is-desktop .seg-box::-webkit-scrollbar-thumb,
+html.is-desktop .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(124, 117, 103, 0.34);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html.is-desktop textarea::-webkit-scrollbar-thumb:hover,
+html.is-desktop .seg-box::-webkit-scrollbar-thumb:hover,
+html.is-desktop .modal-body::-webkit-scrollbar-thumb:hover { background: rgba(15, 92, 85, 0.5); background-clip: padding-box; border: 2px solid transparent; }
+[data-theme="dark"] html.is-desktop textarea,
+[data-theme="dark"] html.is-desktop .seg-box,
+[data-theme="dark"] html.is-desktop .modal-body { scrollbar-color: rgba(201, 195, 181, 0.34) transparent; }
+
+html.is-desktop .api-privacy code { word-break: normal; overflow-wrap: break-word; }
+
+/* 背景装饰铺满整个窗口，圆角边缘不露突兀色块；叠一层极轻的纸纹颗粒增加质感。
+   纸纹使用 64×64 PNG 平铺 + 普通 alpha 混合：不要用 SVG feTurbulence + mix-blend-mode，
+   后者会让 Chromium 把整页放进混合根层，滚动/拖动窗口时几乎每帧整屏重绘，明显卡顿。 */
+html.is-desktop .bg-decor { border-radius: inherit; }
+html.is-desktop .bg-grid { opacity: 0.82; }
+html.is-desktop body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/png;base64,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");
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  opacity: 0.055;
+}
+[data-theme="dark"] html.is-desktop body::after { opacity: 0.075; }

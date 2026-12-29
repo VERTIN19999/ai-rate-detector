@@ -11,7 +11,7 @@
 
 ## 下载
 
-- **Windows 桌面版（推荐，普通用户）**：到 [Releases](https://github.com/carrotyang/ai-rate-detector/releases/latest) 下载 `WenJing-AI-Detector-v1.0.0-win-x64.exe`，双击即可使用。单文件绿色版，无需安装 Python / Node，也无需运行 PowerShell 脚本；需要系统自带的 WebView2 Runtime（Windows 11 与多数更新过的 Windows 10 已内置）。首次运行若提示“Windows 已保护你的电脑”，点击“更多信息 → 仍要运行”。
+- **Windows 桌面版（推荐，普通用户）**：到 [Releases](https://github.com/carrotyang/ai-rate-detector/releases/latest) 下载 `WenJing-AI-Detector-v2.0.0-win-x64.exe`（v2.0.0 原生 C# 桌面宿主，约 1.4 MB，冷启动约 1 秒），双击即可使用。单文件绿色版，无需安装 Python / Node，也无需运行 PowerShell 脚本；需要系统自带的 WebView2 Runtime（Windows 11 与多数更新过的 Windows 10 已内置）。首次运行若提示“Windows 已保护你的电脑”，点击“更多信息 → 仍要运行”。旧版 v1.0.0 Python 打包 exe（约 16.9 MB、启动慢且容易“未响应”）保留在 [v1.0.0 Release](https://github.com/carrotyang/ai-rate-detector/releases/tag/v1.0.0) 留档，请勿再使用。桌面版源码在 [`desktop/`](desktop/)，可自行用 `desktop\build.ps1` 重新编译。
 - **网页版 / 源码**：在仓库页面点击 **Code → Download ZIP**，解压后双击 `启动AI率检测器.bat`（或直接打开 `index.html` 使用离线本地引擎）。
 
 > 桌面版与网页版共用同一套本地引擎（`engine.js` / `model-data.js` / `lexicon.js`），检测结果一致；区别在于桌面版有独立窗口，且 API 配置用 Windows DPAPI 加密保存。
@@ -314,6 +314,12 @@ ai-rate-detector/
 │  ├─ engine.js                   # 本地引擎：切分、特征、融合、维度、线索、句子热力
 │  ├─ app.js                      # UI 逻辑、API 适配器（DeepSeek / GPTZero / SpeedAI / 自定义）
 │  └─ favicon.svg
+├─ desktop/                        # Windows 原生桌面版（v2.0.0，C# 宿主 + 内嵌 WebView2 页面）
+│  ├─ native/WenJingDesktop.cs     # 原生 C# 5 宿主：单实例 / 启动画面 / WebView2 / 本地服务 / 窗口控制
+│  ├─ native/sdk/                  # WebView2 SDK 1.0.3856.49
+│  ├─ web/                         # 桌面版页面（自定义标题栏、悬浮滚动条）与共用引擎
+│  ├─ build.ps1                    # 一键编译（.NET Framework csc.exe）→ dist\文镜AI率检测器.exe
+│  └─ README.md                    # 桌面版说明（修复记录、构建、验证）
 ├─ tests/
 │  └─ engine.test.mjs             # 引擎回归测试（14 个用例）
 └─ tools/calibrate/
@@ -447,6 +453,7 @@ A：当前版本只接受文本（粘贴、txt、md）；不做图片 AI 检测�
 
 ## 12. 版本与致谢
 
+- **v2.0.0**（2026-12-29）：Windows 原生 C# 桌面版（`desktop/`，约 1.4 MB，冷启动约 1 秒）替代 Python/pywebview 打包；修复启动卡顿/“未响应”、启动画面不可拖动；去掉 `feTurbulence` 纸纹、`backdrop-filter` 毛玻璃、大面积 `blur` 等重合成开销，悬浮滚动条改为即时滚动；前端首屏先绑定事件再异步同步本机配置，`/api/settings` 增加 4 秒超时兜底。检测引擎未改动（14 个引擎回归测试通过）。
 - **v1.0.0**：本地引擎（13 维符号约束逻辑回归 + 规则融合 + 分语言阈值）、六维与线索、句子热力、DeepSeek / GPTZero / SpeedAI / 自定义 API、本机代理、**API 配置本机持久化（`.wenjing-data/api-config.json` + 已有实例复用）**、深色主题、移动端适配、14 个引擎测试。
 - 数据与基准：Hello-SimpleAI HC3 / HC3-Chinese、NLPCC-2025 Shared Task 1（DetectRL-ZH）、本地知乎档案与创作者语料。
 - 外部接口文档：DeepSeek API（<https://api-docs.deepseek.com/>，模型名与参数按 2026-12 文档）、GPTZero API（<https://docs.gptzero.me/>）与 SpeedAI 开放平台（<https://speedai.com/open/docs/rest-api>）；接口字段、模型名与计费规则可能随服务商更新，若遇变更请以官方文档为准并调整 `assets/app.js` 适配器。

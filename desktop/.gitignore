@@ -1,0 +1,7 @@
+# 编译输出与本地归档
+dist/
+legacy-python/
+build/
+# Python 缓存
+__pycache__/
+*.pyc
