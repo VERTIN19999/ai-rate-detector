@@ -9,6 +9,15 @@
 
 ---
 
+## 下载
+
+- **Windows 桌面版（推荐，普通用户）**：到 [Releases](https://github.com/carrotyang/ai-rate-detector/releases/latest) 下载 `文镜AI率检测器.exe`，双击即可使用。单文件绿色版，无需安装 Python / Node，也无需运行 PowerShell 脚本；需要系统自带的 WebView2 Runtime（Windows 11 与多数更新过的 Windows 10 已内置）。首次运行若提示“Windows 已保护你的电脑”，点击“更多信息 → 仍要运行”。
+- **网页版 / 源码**：在仓库页面点击 **Code → Download ZIP**，解压后双击 `启动AI率检测器.bat`（或直接打开 `index.html` 使用离线本地引擎）。
+
+> 桌面版与网页版共用同一套本地引擎（`engine.js` / `model-data.js` / `lexicon.js`），检测结果一致；区别在于桌面版有独立窗口，且 API 配置用 Windows DPAPI 加密保存。
+
+---
+
 ## 1. 快速开始
 
 ### 方式 A：启动本地服务（推荐，支持全部功能）
