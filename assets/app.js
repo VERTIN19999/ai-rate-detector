@@ -295,13 +295,21 @@
   }
   async function settingsRequest(method, payload, keepalive) {
     if (!isServedByLocalServer()) return null;
+    let controller = null;
+    let timer = null;
     try {
+      // 本机服务理应毫秒级返回；加超时兜底，避免旧版/卡死的后台把页面初始化一直挂住
+      if (typeof AbortController !== 'undefined') {
+        controller = new AbortController();
+        timer = setTimeout(() => { try { controller.abort(); } catch (e) { /* ignore */ } }, 4000);
+      }
       const resp = await fetch('/api/settings', {
         method,
         headers: { 'Content-Type': 'application/json', 'X-App-Token': getAppToken() },
         body: payload ? JSON.stringify(payload) : undefined,
         keepalive: !!keepalive,
-        cache: 'no-store'
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
       });
       if (resp.status === 404 || resp.status === 405) {
         state.serverSettingsSupported = false;
@@ -312,6 +320,8 @@
       return await resp.json();
     } catch (e) {
       return null;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
   async function loadServerSettings() {
@@ -463,13 +473,7 @@
       el.detectBtnLabel.textContent = isApi ? `用 ${currentProviderLabel()} 检测` : '检测 AI 率';
     }
   }
-  function setEngine(mode, opts) {
-    const options = opts || {};
-    if (state.loading && !options.force) {
-      showToast('正在检测中，请稍候…');
-      return;
-    }
-    state.engine = mode === 'api' ? 'api' : 'local';
+  function applyEngineUI() {
     const isApi = state.engine === 'api';
     el.modeLocal.classList.toggle('is-active', !isApi);
     el.modeApi.classList.toggle('is-active', isApi);
@@ -477,9 +481,18 @@
     el.modeApi.setAttribute('aria-selected', String(isApi));
     el.apiPanel.hidden = !isApi;
     updateEngineCopy();
+  }
+  function setEngine(mode, opts) {
+    const options = opts || {};
+    if (state.loading && !options.force) {
+      showToast('正在检测中，请稍候…');
+      return;
+    }
+    state.engine = mode === 'api' ? 'api' : 'local';
+    applyEngineUI();
     if (!options.silent) {
       renderIdle();
-      if (isApi) {
+      if (state.engine === 'api') {
         const firstInput = state.api.provider === 'custom' ? el.customUrl : el.apiKey;
         if (firstInput && !firstInput.value) setTimeout(() => firstInput.focus(), 60);
       }
@@ -1828,35 +1841,38 @@
       renderError('引擎脚本未加载', '没有找到本地检测引擎（assets/engine.js）。请确认文件完整后刷新页面。');
       return;
     }
-    // 1) 先读取浏览器本地缓存，保证页面立即可用
+    // 1) 先读取浏览器本地缓存，并立刻绑定界面 / 渲染首屏：不要等本机服务响应后才可交互
     loadPersisted();
     applyTheme(state.theme);
     updateStorageIndicator(isServedByLocalServer() ? 'checking' : 'browser-unserved');
-
-    // 2) 通过启动脚本运行时，以本机服务 .wenjing-data/api-config.json 为准（换端口/换浏览器/清缓存都能恢复）
-    if (isServedByLocalServer()) {
-      const serverSettings = await loadServerSettings();
-      if (state.serverSettingsSupported === false) {
-        // 浏览器里加载的是新版前端，但后台还是旧版 server.ps1（没有 /api/settings）
-        updateStorageIndicator('server-outdated');
-      } else if (serverSettings) {
-        applyServerSettings(serverSettings);
-        state.serverSavedOk = true;
-        updateStorageIndicator('server');
-      } else {
-        // 首次启用本机保存：把浏览器里已有的 API 配置迁移到本机文件
-        const ok = await saveServerSettings(false);
-        state.serverSavedOk = ok;
-      }
-    } else {
-      updateStorageIndicator('browser-unserved');
-    }
-
     bindApiPanel();
     bindEvents();
     updateLiveStats();
-    setEngine(state.engine, { silent: true });
+    applyEngineUI();
     renderIdle();
+
+    // 2) 通过启动脚本 / 桌面宿主运行时，再以本机服务 .wenjing-data/api-config.json 为准（换端口/换浏览器/清缓存都能恢复）
+    if (!isServedByLocalServer()) {
+      updateStorageIndicator('browser-unserved');
+      return;
+    }
+    const serverSettings = await loadServerSettings();
+    if (state.serverSettingsSupported === false) {
+      // 浏览器里加载的是新版前端，但后台还是旧版 server.ps1（没有 /api/settings）
+      updateStorageIndicator('server-outdated');
+    } else if (serverSettings) {
+      applyServerSettings(serverSettings);
+      state.serverSavedOk = true;
+      updateStorageIndicator('server');
+      // 把服务端配置同步到已经绑定好事件的界面
+      syncApiPanelValues();
+      refreshProviderUI();
+      applyEngineUI();
+    } else {
+      // 首次启用本机保存：把浏览器里已有的 API 配置迁移到本机文件
+      const ok = await saveServerSettings(false);
+      state.serverSavedOk = ok;
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
